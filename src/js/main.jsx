@@ -1,18 +1,29 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import React from "react";
+import ReactDOM from "react-dom/client";
 
-//Bootstrap
+// Bootstrap
 import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap"
+import "bootstrap";
 
-// index.css'
-import '../styles/index.css'
+// Styles
+import "../styles/index.css";
 
-// components
-import Home from './components/Home';
+// Components
+import Home from "./components/Home.jsx";
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
-)
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+let counter = 0;
+const render = () => {
+  root.render(
+    <React.StrictMode>
+      <Home seconds={counter} />
+    </React.StrictMode>
+  );
+};
+
+render();
+setInterval(() => {
+  counter += 1;
+  render();
+}, 1000);
